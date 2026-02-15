@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online Chess Backend Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+      <span class="gridline"></span>
+    </div>
+    <main class="page">
+      <header class="header hero">
+        <div>
+          <p class="eyebrow">Real-time Multiplayer Chess</p>
+          <h1>Play Live. Every Move Verified.</h1>
+          <p class="subhead">A live UI on top of your Socket.IO backend. Authenticate, match, and play with server-validated moves.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="registerBtn">Register</button>
+          <button id="loginBtn" class="ghost">Login</button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="panel auth-panel">
+          <h2>Account</h2>
+          <div class="row">
+            <label class="label">Username</label>
+            <input id="username" class="input" placeholder="player1" />
+          </div>
+          <div class="row">
+            <label class="label">Password</label>
+            <input id="password" class="input" type="password" placeholder="secret123" />
+          </div>
+          <div class="actions">
+            <button id="connectBtn">Connect</button>
+            <button id="disconnectBtn" class="ghost">Disconnect</button>
+            <button id="logoutBtn" class="ghost">Logout</button>
+          </div>
+          <div class="meta">
+            <div id="authStatus">Not authenticated</div>
+            <div id="socketStatus">Disconnected</div>
+          </div>
+        </div>
+
+        <div class="panel board-panel">
+          <div class="board-header">
+            <div>
+              <h2>Live Board</h2>
+              <p id="queueStatus" class="meta">Not in queue</p>
+            </div>
+            <div class="actions">
+              <button id="joinQueueBtn">Find Match</button>
+              <button id="leaveQueueBtn" class="ghost">Leave</button>
+              <button id="resignBtn" class="ghost">Resign</button>
+            </div>
+          </div>
+          <div id="board" class="board" aria-label="Chess board"></div>
+          <div class="board-footer">
+            <div class="pill"><span>Game</span> <strong id="gameId">-</strong></div>
+            <div class="pill"><span>Turn</span> <strong id="gameTurn">-</strong></div>
+            <div class="pill"><span>Status</span> <strong id="gameStatus">-</strong></div>
+            <div class="pill"><span>Result</span> <strong id="gameResult">-</strong></div>
+            <div class="pill"><span>You</span> <strong id="playerColor">-</strong></div>
+          </div>
+        </div>
+
+        <div class="panel side-panel">
+          <h2>Moves</h2>
+          <div id="moveList" class="move-list"></div>
+          <div class="move-row">
+            <input id="moveFrom" class="input" placeholder="from (e2)" />
+            <input id="moveTo" class="input" placeholder="to (e4)" />
+          </div>
+          <div class="move-row">
+            <input id="movePromotion" class="input" placeholder="promotion (q/r/b/n)" />
+            <button id="sendMoveBtn">Send Move</button>
+          </div>
+          <div class="meta">
+            <div class="small">Tip: click a piece then a target square, or enter coordinates.</div>
+          </div>
+          <div class="divider"></div>
+          <h2>FEN + Log</h2>
+          <pre id="gameFen" class="code">-</pre>
+          <div id="eventLog" class="log"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="promotionModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Choose promotion">
+      <div class="modal-card">
+        <h3>Choose promotion</h3>
+        <p>Select a piece for pawn promotion.</p>
+        <div class="promo-actions">
+          <button data-promo="q">Queen</button>
+          <button data-promo="r" class="ghost">Rook</button>
+          <button data-promo="b" class="ghost">Bishop</button>
+          <button data-promo="n" class="ghost">Knight</button>
+        </div>
+        <button id="promoCancel" class="ghost small">Cancel</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
